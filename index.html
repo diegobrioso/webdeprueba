@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apartamentos Casa Faro Mar</title>
-  <meta name="description" content="Apartamentos Casa Faro Mar. Alojamiento frente al mar, fotografías, servicios y contacto.">
+  <title>Apartamentos Casa Faromar</title>
+  <meta name="description" content="Apartamentos Casa Faromar. Alojamiento frente al mar, fotografías, servicios y contacto.">
   <!--
     Datos de ejemplo, listos para sustituir:
-    - Teléfono: +34 600 000 000
-    - WhatsApp: https://wa.me/34600000000
-    - Email: info@apartamentoscasafaromar.com
-    - Dirección y mapa: Avenida del Faro, 8
+    - Teléfono: +34 684 112 022
+    - WhatsApp: https://wa.me/34684112022
+    - Email: apartamentoscasafaromar@gmail.com
+    - Dirección y mapa: Av. del Saladar, 13, 35625 Morro Jable, Las Palmas
     - Fotos: carpeta img/
     - Servicios: sección #servicios
   -->
@@ -57,33 +57,31 @@
       background: var(--ink);
       color: var(--white);
       padding: 0.5rem 0.8rem;
-      z-index: 20;
+      z-index: 40;
     }
 
     .skip:focus { top: 1rem; }
 
-    .page { margin-left: min(340px, 42vw); }
-
     .wrap {
-      width: min(1040px, calc(100% - 3rem));
+      width: min(1120px, calc(100% - 3rem));
       margin-inline: auto;
     }
 
-    .site-header {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(243, 240, 234, 0.92);
+      z-index: 30;
+      background: rgba(243, 240, 234, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .header-inner {
+    .nav-row {
       display: flex;
-      align-items: center;
       justify-content: flex-end;
-      gap: 1.5rem;
-      min-height: 4.5rem;
+      gap: 1.4rem;
+      padding: 0.55rem 1.4rem 0.75rem;
+      border-top: 1px solid var(--line);
     }
 
     .brand {
@@ -123,7 +121,7 @@
 
     .hero {
       position: relative;
-      min-height: 88vh;
+      min-height: calc(100vh - 11rem);
       display: grid;
       align-items: end;
       background:
@@ -164,7 +162,7 @@
       color: var(--ink);
     }
 
-    section { padding: 5.5rem 0; scroll-margin-top: 5.2rem; }
+    section { padding: 5.5rem 0; scroll-margin-top: 14rem; }
 
     .section-head {
       display: flex;
@@ -240,25 +238,18 @@
     }
 
     .contact-panel {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      z-index: 30;
-      width: min(340px, 42vw);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-      padding: 1.5rem 1.35rem 1rem;
-      background: var(--paper);
-      border-right: 1px solid var(--line);
-      overflow: auto;
+      display: grid;
+      grid-template-columns: minmax(180px, 240px) minmax(0, 1fr) 240px;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      padding: 0.85rem 1.4rem 0.75rem;
     }
 
-    .contact-panel .brand { margin-bottom: 0.4rem; }
+    .contact-panel .kicker { margin-bottom: 0.35rem; }
 
     .contact-panel .phone {
-      font-size: 2.15rem;
+      font-size: 1.85rem;
+      margin: 0 0 0.35rem;
     }
 
     .phone {
@@ -273,7 +264,10 @@
 
     .contact-list {
       list-style: none;
-      margin: 0 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.1rem;
+      margin: 0 0 0.35rem;
       padding: 0;
     }
 
@@ -283,7 +277,7 @@
       overflow-wrap: break-word;
     }
 
-    .contact-list li + li { margin-top: 0.35rem; }
+    .contact-list li + li { margin-top: 0; }
 
     address {
       font-style: normal;
@@ -291,8 +285,7 @@
     }
 
     .map {
-      flex: 1;
-      min-height: 220px;
+      height: 148px;
       border: 1px solid var(--line);
       background: var(--paper-2);
       filter: grayscale(1) contrast(1.05);
@@ -300,9 +293,9 @@
 
     .map iframe {
       width: 100%;
-      height: 100%;
-      min-height: 220px;
+      height: 148px;
       border: 0;
+      display: block;
     }
 
     .site-footer {
@@ -313,11 +306,14 @@
     }
 
     @media (max-width: 800px) {
-      .contact-panel { padding: 1rem 0.8rem 0.7rem; gap: 0.8rem; }
-      .contact-panel .phone { font-size: 1.45rem; }
-      .brand strong { font-size: 1.25rem; }
-      .map, .map iframe { min-height: 140px; }
-      .header-inner { align-items: flex-start; flex-direction: column; padding: 0.9rem 0; justify-content: flex-start; }
+      .contact-panel {
+        grid-template-columns: 1fr;
+        padding: 0.85rem 1rem 0.7rem;
+      }
+      .contact-panel .phone { font-size: 1.55rem; }
+      .brand strong { font-size: 1.35rem; }
+      .map, .map iframe { width: 100%; height: 140px; }
+      .nav-row { justify-content: flex-start; flex-wrap: wrap; padding-inline: 1rem; }
       .nav { flex-wrap: wrap; gap: 0.8rem 1.1rem; }
       .gallery { grid-template-columns: 1fr; }
       .gallery figure,
@@ -342,48 +338,43 @@
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <aside id="contacto" class="contact-panel">
-    <a class="brand" href="#inicio">
-      <small>Apartamentos</small>
-      <strong>Casa Faro Mar</strong>
-    </a>
-    <div>
-      <p class="kicker">Contacto</p>
-      <a class="phone" href="tel:+34600000000">+34 600 000 000</a>
-      <ul class="contact-list">
-        <li><a href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-        <li><a href="mailto:info@apartamentoscasafaromar.com">info@apartamentoscasafaromar.com</a></li>
-      </ul>
-      <address>
-        Avenida del Faro, 8<br>
-        Primera línea de playa<br>
-        00000 Costa
-      </address>
-    </div>
-    <div class="map">
-      <iframe
-        title="Mapa de ejemplo de la ubicación"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=-4.4500%2C36.7000%2C-4.3900%2C36.7400&amp;layer=mapnik&amp;marker=36.7213%2C-4.4214"
-        loading="lazy"></iframe>
-    </div>
-  </aside>
-
-  <div class="page">
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <nav class="nav" aria-label="Secciones">
-        <a href="#inicio">Inicio</a>
-        <a href="#fotografias">Fotografías</a>
-        <a href="#servicios">Servicios</a>
-      </nav>
-    </div>
+  <header class="topbar">
+    <aside id="contacto" class="contact-panel">
+      <a class="brand" href="#inicio">
+        <small>Apartamentos</small>
+        <strong>Casa Faromar</strong>
+      </a>
+      <div>
+        <p class="kicker">Contacto</p>
+        <a class="phone" href="tel:+34684112022">+34 684 112 022</a>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/34684112022" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="mailto:apartamentoscasafaromar@gmail.com">apartamentoscasafaromar@gmail.com</a></li>
+        </ul>
+        <address>
+          Av. del Saladar, 13, 35625 Morro Jable, Las Palmas
+        </address>
+      </div>
+      <div class="map">
+        <iframe
+          title="Mapa de ejemplo de la ubicación"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-4.4500%2C36.7000%2C-4.3900%2C36.7400&amp;layer=mapnik&amp;marker=36.7213%2C-4.4214"
+          loading="lazy"></iframe>
+      </div>
+    </aside>
+    <nav class="nav nav-row" aria-label="Secciones">
+      <a href="#inicio">Inicio</a>
+      <a href="#fotografias">Fotografías</a>
+      <a href="#servicios">Servicios</a>
+    </nav>
   </header>
 
+  <div class="page">
   <main id="contenido">
     <section class="hero" id="inicio">
       <div class="wrap hero-inner">
         <p class="kicker">Alojamiento frente al mar</p>
-        <h1>Casa<br>Faro Mar</h1>
+        <h1>Casa<br>Faromar</h1>
         <p class="lede">Apartamentos en primera línea. Luz, calma y el rumor de la playa al otro lado de la ventana.</p>
       </div>
     </section>
@@ -445,7 +436,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">Apartamentos Casa Faro Mar</div>
+    <div class="wrap">Apartamentos Casa Faromar</div>
   </footer>
   </div>
 </body>
