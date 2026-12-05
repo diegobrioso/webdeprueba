@@ -33,7 +33,7 @@
 
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--paper-2);
       color: var(--ink);
       font-family: Outfit, "Segoe UI", sans-serif;
       font-weight: 300;
@@ -71,17 +71,17 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(243, 240, 234, 0.96);
+      background: rgba(231, 226, 216, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .nav-row {
+    .header-inner {
       display: flex;
-      justify-content: flex-end;
-      gap: 1.4rem;
-      padding: 0.55rem 1.4rem 0.75rem;
-      border-top: 1px solid var(--line);
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 4.25rem;
     }
 
     .brand {
@@ -160,37 +160,113 @@
       color: var(--ink);
     }
 
-    section { padding: 5.5rem 0; scroll-margin-top: 14rem; }
+    section { padding: 2.25rem 0; scroll-margin-top: 5rem; }
 
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 1.5rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.15rem;
       border-top: 1px solid var(--ink);
       padding-top: 1rem;
     }
 
     .section-head p { margin: 0; max-width: 28rem; color: var(--muted); }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.6rem 1rem;
+    .viewer-window { overflow: hidden; }
+
+    .viewer-track {
+      display: flex;
+      transition: transform 2.4s ease-in-out;
     }
 
-    .gallery figure { margin: 0; }
+    .viewer-track.is-instant { transition: none; }
 
-    .frame {
-      overflow: hidden;
-      background: var(--paper-2);
+    .viewer-slide {
+      flex: 0 0 100%;
+      min-width: 100%;
+      margin: 0;
     }
 
-    .gallery img {
-      width: 100%;
-      height: auto;
+    .viewer-open {
       display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--paper-2);
+      cursor: zoom-in;
+    }
+
+    .viewer-open img {
+      display: block;
+      width: 100%;
+      height: min(62vh, 460px);
+      object-fit: contain;
+    }
+
+    .viewer-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+
+    .viewer-controls button,
+    .lightbox-close {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .lightbox[hidden] { display: none; }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      border: 0;
+      background: rgba(28, 27, 25, 0.62);
+      cursor: zoom-out;
+    }
+
+    .lightbox figure {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: min(1100px, 100%);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100vh - 8rem);
+      width: auto;
+      height: auto;
+    }
+
+    .lightbox figcaption { color: var(--white); }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.4rem;
+      z-index: 2;
+      color: var(--white);
     }
 
     figcaption {
@@ -224,26 +300,9 @@
       color: var(--muted);
     }
 
-    .contact-panel {
-      display: grid;
-      grid-template-columns: minmax(160px, 210px) minmax(0, 1fr);
-      gap: 0.45rem 1.25rem;
-      align-items: center;
-      padding: 0.55rem 1.4rem 0.5rem;
-      font-size: 0.9rem;
-      line-height: 1.4;
-    }
-
-    .contact-panel .brand strong { font-size: 1.25rem; }
-
-    .contact-panel .kicker {
-      margin-bottom: 0.15rem;
-      font-size: 0.68rem;
-    }
-
-    .contact-panel .phone {
-      font-size: 1.35rem;
-      margin: 0 0 0.15rem;
+    #contacto .phone {
+      font-size: 1.7rem;
+      margin: 0 0 0.8rem;
     }
 
     .phone {
@@ -291,21 +350,16 @@
     }
 
     @media (max-width: 800px) {
-      .contact-panel {
-        grid-template-columns: 1fr;
-        padding: 0.85rem 1rem 0.7rem;
-      }
-      .contact-panel .phone { font-size: 1.2rem; }
-      .contact-panel .brand strong { font-size: 1.15rem; }
-      .nav-row { justify-content: flex-start; flex-wrap: wrap; padding-inline: 1rem; }
+      .header-inner { align-items: flex-start; flex-direction: column; padding: 0.9rem 0; }
       .nav { flex-wrap: wrap; gap: 0.8rem 1.1rem; }
-      .gallery { grid-template-columns: 1fr; }
+      .viewer-open img { height: 240px; }
       .services, .section-head { grid-template-columns: 1fr; display: grid; }
       .section-head { display: block; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .viewer-track { transition: none; }
     }
   </style>
 </head>
@@ -313,28 +367,19 @@
   <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
 
   <header class="topbar">
-    <aside id="contacto" class="contact-panel">
+    <div class="wrap header-inner">
       <a class="brand" href="#inicio">
-        <small data-i18n="brand">Apartamentos</small>
+        <small>Apartamentos</small>
         <strong>Casafaromar</strong>
       </a>
-      <div>
-        <p class="kicker" data-i18n="contact">Contacto</p>
-        <a class="phone" href="tel:+34684112022">+34 684 112 022</a>
-        <ul class="contact-list">
-          <li><a href="https://wa.me/34684112022" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          <li><a href="mailto:casafaromar@gmail.com">casafaromar@gmail.com</a></li>
-        </ul>
-        <address>
-          <a href="https://www.google.com/maps/place/Apartamentos+Vv.+casafaromar/@28.0489791,-14.3356389,107m/data=!3m1!1e3!4m6!3m5!1s0xc4779016487a7bf:0x5ac93ea23da99811!8m2!3d28.0491499!4d-14.3353369!16s%2Fg%2F11jn5_bwff?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Av. del Saladar, 13, 35625 Morro Jable, Las Palmas</a>
-        </address>
-      </div>
-    </aside>
-    <nav class="nav nav-row" data-i18n-aria="navLabel" aria-label="Secciones">
-      <a href="#inicio" data-i18n="navHome">Inicio</a>
-      <a href="#fotografias" data-i18n="navPhotos">Fotografías</a>
-      <a href="#servicios" data-i18n="navServices">Servicios</a>
-    </nav>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#fotografias">Apartamentos</a>
+        <a href="#entorno">Entorno</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
   </header>
 
   <div class="page">
@@ -350,18 +395,636 @@
     <section id="fotografias">
       <div class="wrap">
         <div class="section-head">
-          <h2 data-i18n="photosTitle">Fotografías</h2>
-          <p data-i18n="photosIntro">La terraza y el salón.</p>
+          <h2 data-i18n="photosTitle">Apartamentos</h2>
+          <p data-i18n="photosIntro"></p>
         </div>
-        <div class="gallery">
-          <figure>
-            <div class="frame"><img src="img/terraza.png" alt="Terraza con mesa y sillas, vista al mar y al faro" data-i18n-alt="altTerrace"></div>
-            <figcaption data-i18n="capTerrace">Terraza</figcaption>
-          </figure>
-          <figure>
-            <div class="frame"><img src="img/salon.png" alt="Salón con vista al mar a través de la cristalera" data-i18n-alt="altLiving"></div>
-            <figcaption data-i18n="capLiving">Salón</figcaption>
-          </figure>
+        <div class="viewer" aria-label="Apartamentos">
+          <div class="viewer-window">
+            <div class="viewer-track">
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-01.jpg" alt="Salón con sofá azul y terraza al fondo">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-02.jpg" alt="Dormitorio con dos camas y vista al mar">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-03.jpg" alt="Dos camas con cabecero blanco y colcha de rayas">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar pasillo">
+                  <img src="img/foto-04.jpg" alt="Pasillo hacia el dormitorio y la cocina">
+                </button>
+                <figcaption>Pasillo</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-05.jpg" alt="Dormitorio, comedor y terraza vistos desde la entrada">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-06.jpg" alt="Terraza con mesa y silla, faro y playa">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-07.jpg" alt="Salón con sofá azul y cuadro de girasoles">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-08.jpg" alt="Dormitorio con dos camas y mueble blanco">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-09.jpg" alt="Salón con sofá azul junto al dormitorio">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar pasillo">
+                  <img src="img/foto-10.jpg" alt="Pasillo con la cocina a un lado y el dormitorio al fondo">
+                </button>
+                <figcaption>Pasillo</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-11.jpg" alt="Terraza con toldo de rayas, mesa y faro">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-12.jpg" alt="Cocina con horno, microondas y nevera">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-13.jpg" alt="Salón con mesa de comedor y vista al faro">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-14.jpg" alt="Terraza con silla, mesa y faro al fondo">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-15.jpg" alt="Dormitorio con armario y cocina al fondo">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar comedor">
+                  <img src="img/foto-16.jpg" alt="Mesa de comedor junto a la terraza">
+                </button>
+                <figcaption>Comedor</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-17.jpg" alt="Terraza vista desde el interior, con toldo">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-18.jpg" alt="Cocina con nevera, horno y microondas">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-19.jpg" alt="Dormitorio con dos camas y comedor al fondo">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-20.jpg" alt="Dormitorio con camas estampadas y terraza al mar">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-21.jpg" alt="Dos camas con colcha de flores y cabecero de madera">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-22.jpg" alt="Ducha con mampara de cristal">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar comedor">
+                  <img src="img/foto-23.jpg" alt="Zona de comedor con televisor">
+                </button>
+                <figcaption>Comedor</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-24.jpg" alt="Baño con lavabo y aseo">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar entrada">
+                  <img src="img/foto-25.jpg" alt="Entrada del edificio">
+                </button>
+                <figcaption>Entrada</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-26.jpg" alt="Terraza con banco amarillo, toldo de rayas y faro">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-27.jpg" alt="Dormitorio con armario blanco y cocina al fondo">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-28.jpg" alt="Terraza con mesa blanca y el faro al fondo">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-29.jpg" alt="Terraza con sillas amarillas frente al mar">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar comedor">
+                  <img src="img/foto-30.jpg" alt="Mesa de comedor con figura de pavo real">
+                </button>
+                <figcaption>Comedor</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar estudio">
+                  <img src="img/foto-31.jpg" alt="Estudio con comedor, cama y lámpara">
+                </button>
+                <figcaption>Estudio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-32.jpg" alt="Salón con mesa y terraza hacia el faro">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-33.jpg" alt="Cocina con vitrocerámica, horno y fruta">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-34.jpg" alt="Terraza con banco de rayas y faro">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-35.jpg" alt="Baño con lavadora, aseo y lavabo">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-36.jpg" alt="Baño con ducha de terrazo y lavabo">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-37.jpg" alt="Cocina de madera con microondas y horno">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-38.jpg" alt="Lavabo de madera con espejo y cestas">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar atardecer">
+                  <img src="img/foto-39.jpg" alt="Atardecer sobre la playa desde la terraza">
+                </button>
+                <figcaption>Atardecer</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-40.jpg" alt="Desayuno en la terraza con el faro al fondo">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar ducha">
+                  <img src="img/foto-41.jpg" alt="Ducha con azulejo de terrazo">
+                </button>
+                <figcaption>Ducha</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-42.jpg" alt="Dormitorio con colcha de flores y cabecero verde">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-43.jpg" alt="Dos camas con cabecero verde">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-44.jpg" alt="Comida en la terraza frente al faro">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-45.jpg" alt="Salón con mecedoras y terraza">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-46.jpg" alt="Cocina con horno y cafetera">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-47.jpg" alt="Dormitorio amplio con terraza al mar">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-48.jpg" alt="Terraza con mesa oscura y sillas amarillas">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-49.jpg" alt="Dormitorio con suelo de madera y terraza">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar salón">
+                  <img src="img/foto-50.jpg" alt="Mecedora junto a la terraza con vistas a la playa">
+                </button>
+                <figcaption>Salón</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-51.jpg" alt="Dormitorio con camas de forja blanca">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-52.jpg" alt="Detalle de las camas y la terraza al fondo">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-53.jpg" alt="Terraza con suelo de madera y el faro">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-54.jpg" alt="Habitación con dos camas y terraza al mar">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-55.jpg" alt="Cocina en galería con vista al mar">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar vistas">
+                  <img src="img/foto-56.jpg" alt="Vistas al faro y a la playa desde el toldo">
+                </button>
+                <figcaption>Vistas</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-57.jpg" alt="Dos camas con cabecero de forja blanca">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-58.jpg" alt="Baño con ducha de cristal y lavabo de madera">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-59.jpg" alt="Dormitorio con mecedoras y vista al mar">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-60.jpg" alt="Dormitorio con armario blanco y cocina">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar comedor">
+                  <img src="img/foto-61.jpg" alt="Comedor blanco junto al dormitorio">
+                </button>
+                <figcaption>Comedor</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar lavadero">
+                  <img src="img/foto-62.jpg" alt="Lavadora y calentador">
+                </button>
+                <figcaption>Lavadero</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-63.jpg" alt="Terraza con copas y el faro al fondo">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar entrada">
+                  <img src="img/foto-64.jpg" alt="Entrada al apartamento con vista al mar">
+                </button>
+                <figcaption>Entrada</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar dormitorio">
+                  <img src="img/foto-65.jpg" alt="Dormitorio con terraza y el faro">
+                </button>
+                <figcaption>Dormitorio</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/foto-66.jpg" alt="Cocina con encimera de mármol y grifo dorado">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar vistas">
+                  <img src="img/foto-67.jpg" alt="Panorámica del faro y la playa">
+                </button>
+                <figcaption>Vistas</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar azotea">
+                  <img src="img/foto-68.jpg" alt="Azotea con jardín y vistas a la playa">
+                </button>
+                <figcaption>Azotea</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar terraza">
+                  <img src="img/foto-69.jpg" alt="Mesa en la terraza con el faro al fondo">
+                </button>
+                <figcaption>Terraza</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar entrada">
+                  <img src="img/foto-70.jpg" alt="Vestíbulo del edificio">
+                </button>
+                <figcaption>Entrada</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar baño">
+                  <img src="img/foto-71.jpg" alt="Ducha con mampara y lavabo">
+                </button>
+                <figcaption>Baño</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="viewer-controls">
+            <button type="button" data-dir="-1">Anterior</button>
+            <button type="button" data-dir="1">Siguiente</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="entorno">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Entorno</h2>
+        </div>
+        <div class="viewer" aria-label="Entorno">
+          <div class="viewer-window">
+            <div class="viewer-track">
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar paseo">
+                  <img src="img/entorno-01.jpg" alt="Avenida con palmeras junto al mar">
+                </button>
+                <figcaption>Paseo</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar cocina">
+                  <img src="img/entorno-02.jpg" alt="Pulpo a la brasa con papas">
+                </button>
+                <figcaption>Cocina</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-03.jpg" alt="Playa de arena negra y agua turquesa">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar atardecer">
+                  <img src="img/entorno-04.jpg" alt="Sol poniéndose sobre el mar">
+                </button>
+                <figcaption>Atardecer</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-05.jpg" alt="Hamacas y sombrilla frente al mar">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar costa">
+                  <img src="img/entorno-06.jpg" alt="Sendero sobre el acantilado">
+                </button>
+                <figcaption>Costa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar costa">
+                  <img src="img/entorno-07.jpg" alt="Acantilado y mar azul">
+                </button>
+                <figcaption>Costa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-08.jpg" alt="Casafaromar escrito en la arena">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar atardecer">
+                  <img src="img/entorno-09.jpg" alt="Atardecer reflejado en la orilla">
+                </button>
+                <figcaption>Atardecer</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar paseo">
+                  <img src="img/entorno-10.jpg" alt="Carril bici entre palmeras">
+                </button>
+                <figcaption>Paseo</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-11.jpg" alt="Arena blanca entre las manos">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar costa">
+                  <img src="img/entorno-12.jpg" alt="Camino hacia la costa">
+                </button>
+                <figcaption>Costa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar atardecer">
+                  <img src="img/entorno-13.jpg" alt="Atardecer en la playa del pueblo">
+                </button>
+                <figcaption>Atardecer</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar molino">
+                  <img src="img/entorno-14.jpg" alt="Molino de viento de piedra">
+                </button>
+                <figcaption>Molino</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar atardecer">
+                  <img src="img/entorno-15.jpg" alt="Paseo al atardecer por la orilla">
+                </button>
+                <figcaption>Atardecer</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar atardecer">
+                  <img src="img/entorno-16.jpg" alt="Cielo rojo sobre el mar">
+                </button>
+                <figcaption>Atardecer</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar faro">
+                  <img src="img/entorno-17.jpg" alt="Escultura y faro al anochecer">
+                </button>
+                <figcaption>Faro</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar costa">
+                  <img src="img/entorno-18.jpg" alt="Cala de agua turquesa">
+                </button>
+                <figcaption>Costa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar faro">
+                  <img src="img/entorno-19.jpg" alt="Faro al atardecer">
+                </button>
+                <figcaption>Faro</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar paseo">
+                  <img src="img/entorno-20.jpg" alt="Esculturas de metal junto al faro">
+                </button>
+                <figcaption>Paseo</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-21.jpg" alt="Playa de arena clara y agua transparente">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-22.jpg" alt="Orilla con el mar en calma">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar pueblo">
+                  <img src="img/entorno-23.jpg" alt="Pueblo blanco sobre la playa">
+                </button>
+                <figcaption>Pueblo</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar faro">
+                  <img src="img/entorno-24.jpg" alt="Pasarela de madera hacia el faro">
+                </button>
+                <figcaption>Faro</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar escultura">
+                  <img src="img/entorno-25.jpg" alt="Esculturas de bronce">
+                </button>
+                <figcaption>Escultura</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar faro">
+                  <img src="img/entorno-26.jpg" alt="Faro reflejado en el agua">
+                </button>
+                <figcaption>Faro</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar playa">
+                  <img src="img/entorno-27.jpg" alt="Escultura de piedra en la playa">
+                </button>
+                <figcaption>Playa</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar faro">
+                  <img src="img/entorno-28.jpg" alt="Figura y faro al atardecer">
+                </button>
+                <figcaption>Faro</figcaption>
+              </figure>
+              <figure class="viewer-slide">
+                <button type="button" class="viewer-open" aria-label="Ampliar escultura">
+                  <img src="img/entorno-29.jpg" alt="Escultura de metal frente al faro">
+                </button>
+                <figcaption>Escultura</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="viewer-controls">
+            <button type="button" data-dir="-1">Anterior</button>
+            <button type="button" data-dir="1">Siguiente</button>
+          </div>
         </div>
       </div>
     </section>
@@ -370,7 +1033,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 data-i18n="servicesTitle">Servicios</h2>
-          <p data-i18n="servicesIntro">Lo que incluye la estancia. El texto es de ejemplo: cámbialo por lo que ofreces.</p>
+          <p data-i18n="servicesIntro"></p>
         </div>
         <ul class="services">
           <li><span>01</span><div data-i18n="s1">Apartamento completo para una estancia tranquila</div></li>
@@ -385,11 +1048,150 @@
       </div>
     </section>
 
+    <section id="contacto">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Contacto</h2>
+        </div>
+        <a class="phone" href="tel:+34684112022">+34 684 112 022</a>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/34684112022" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="mailto:casafaromar@gmail.com">casafaromar@gmail.com</a></li>
+        </ul>
+        <address>
+          <a href="https://www.google.com/maps/place/Apartamentos+Vv.+casafaromar/@28.0489791,-14.3356389,107m/data=!3m1!1e3!4m6!3m5!1s0xc4779016487a7bf:0x5ac93ea23da99811!8m2!3d28.0491499!4d-14.3353369!16s%2Fg%2F11jn5_bwff?entry=ttu&amp;g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Av. del Saladar, 13, 35625 Morro Jable, Las Palmas</a>
+        </address>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="wrap" data-i18n="footer">Apartamentos Casafaromar</div>
   </footer>
   </div>
+
+  <div class="lightbox" hidden>
+    <button type="button" class="lightbox-backdrop" aria-label="Cerrar imagen"></button>
+    <button type="button" class="lightbox-close">Cerrar</button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    const lightbox = document.querySelector(".lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const lightboxCaption = lightbox.querySelector("figcaption");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let opener = null;
+
+    const viewers = [...document.querySelectorAll(".viewer")].map((viewer) => ({
+      viewer,
+      track: viewer.querySelector(".viewer-track"),
+      timer: 0,
+      busy: false
+    }));
+
+    function settleForward(state) {
+      state.track.classList.add("is-instant");
+      state.track.appendChild(state.track.firstElementChild);
+      state.track.style.transform = "translateX(0)";
+      state.busy = false;
+    }
+
+    function slide(state, direction) {
+      const track = state.track;
+      if (state.busy || track.children.length < 2) return;
+      state.busy = true;
+      if (reduceMotion) {
+        if (direction > 0) track.appendChild(track.firstElementChild);
+        else track.insertBefore(track.lastElementChild, track.firstElementChild);
+        state.busy = false;
+        return;
+      }
+      if (direction > 0) {
+        track.classList.remove("is-instant");
+        track.style.transform = "translateX(-100%)";
+        track.addEventListener("transitionend", function done(event) {
+          if (event.propertyName !== "transform") return;
+          track.removeEventListener("transitionend", done);
+          settleForward(state);
+        });
+        return;
+      }
+      track.classList.add("is-instant");
+      track.insertBefore(track.lastElementChild, track.firstElementChild);
+      track.style.transform = "translateX(-100%)";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          track.classList.remove("is-instant");
+          track.style.transform = "translateX(0)";
+          track.addEventListener("transitionend", function done(event) {
+            if (event.propertyName !== "transform") return;
+            track.removeEventListener("transitionend", done);
+            state.busy = false;
+          });
+        });
+      });
+    }
+
+    function start(state) {
+      window.clearInterval(state.timer);
+      if (state.track.children.length < 2 || !lightbox.hidden) return;
+      state.timer = window.setInterval(() => slide(state, 1), 5000);
+    }
+
+    function startAll() {
+      viewers.forEach(start);
+    }
+
+    function stopAll() {
+      viewers.forEach((state) => window.clearInterval(state.timer));
+    }
+
+    viewers.forEach((state) => {
+      state.viewer.querySelector(".viewer-controls").addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-dir]");
+        if (!button) return;
+        slide(state, Number(button.dataset.dir));
+        start(state);
+      });
+    });
+
+    function openLightbox(button) {
+      const image = button.querySelector("img");
+      const caption = button.parentElement.querySelector("figcaption");
+      lightboxImage.src = image.currentSrc || image.src;
+      lightboxImage.alt = image.alt;
+      lightboxCaption.textContent = caption ? caption.textContent : "";
+      opener = button;
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      stopAll();
+      lightbox.querySelector(".lightbox-close").focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxImage.removeAttribute("src");
+      document.body.style.overflow = "";
+      if (opener) opener.focus();
+      startAll();
+    }
+
+    document.querySelectorAll(".viewer-open").forEach((button) => {
+      button.addEventListener("click", () => openLightbox(button));
+    });
+
+    lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.querySelector(".lightbox-backdrop").addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+
+    startAll();
+  </script>
 </body>
 </html>
